@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Isometric Grid</title>
+    <link rel="stylesheet" href="./css/grid-editor.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #2a2a2a;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            text-align: center;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        canvas {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+    <script>
+        function getInputGridSize() {
+            let inputGridSize = prompt('Enter grid size (default 19): ', 19);
+            if (isNaN(inputGridSize)) {
+                alert('Invalid input, it is not a number. Please try again.');
+                inputGridSize = getInputGridSize();
+            }
+            return inputGridSize;
+        }
+
+        var inputGridSize = parseInt(getInputGridSize());
+    </script>
+    <div class="container">
+        <div style="text-align: center;">
+            <h1 id="gridTitle"></h1>
+            <canvas id="gridCanvas"></canvas>
+        </div>
+    </div>
+
+    <script src="./js/isometric-grid.js"></script>
+    <script src="./js/grid-editor.js"></script>
+    <script>
+        document.getElementById('gridTitle').innerText = inputGridSize + ' x ' + inputGridSize + ' Isometric Grid';
+        // Initialize the grid
+        let grid = initIsometricGrid({
+            gridCanvasSelector: '#gridCanvas',
+            gridSize: inputGridSize,
+            tileSize: 40,
+            lineColor: '#ffffff'             // White grid lines
+        });
+        const gridEditor = initGridEditor(grid);
+    </script>
+</body>
+
+</html>
