@@ -50,6 +50,15 @@ const gridPrototype = {
         this.offsetX = this.canvasWidth / 2;
         this.offsetY = this.tileHeight;
     },
+    setGridSize: function (size) {
+        this.gridSize = size;
+        this.canvasWidth = (this.gridSize + 1) * this.tileSize * 2;
+        this.canvasHeight = (this.gridSize + 1) * this.tileHeight * 2;
+        this.canvas.width = this.canvasWidth;
+        this.canvas.height = this.canvasHeight;
+        this.offsetX = this.canvasWidth / 2;
+        this.offsetY = this.tileHeight;
+    },
     isPrimaryCell: (x, y) => (x + y) % 2 === 0,
     gridToIso: function (x, y) {
         const isoX = (x - y) * this.tileSize;

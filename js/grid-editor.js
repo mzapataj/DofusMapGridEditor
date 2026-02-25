@@ -63,20 +63,10 @@ function initGridEditor(grid) {
                     throw new Error('Invalid format: Expected an array');
                 }
 
-                if (loadedData.length !== grid.gridSize) {
-                    throw new Error(`Invalid grid size: Expected ${grid.gridSize}x${grid.gridSize}, got ${loadedData.length}x${loadedData[0]?.length || 0}`);
-                }
-
-                // Validate each row
-                for (let i = 0; i < loadedData.length; i++) {
-                    if (!Array.isArray(loadedData[i]) || loadedData[i].length !== grid.gridSize) {
-                        throw new Error(`Invalid row ${i}: Expected length ${grid.gridSize}`);
-                    }
-                }
-
                 // Update grid cells
                 grid.cells = loadedData;
 
+                grid.setGridSize(loadedData.length);
                 // Redraw the grid
                 grid.draw();
 
