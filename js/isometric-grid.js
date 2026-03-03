@@ -31,8 +31,9 @@ const gridPrototype = {
             [cellTypeEnum.PATH]: '#3240a8'
         };
         Object.assign(this, config);
-
-        this.cells = Array(this.gridSize).fill(this.cellType.NORMAL).map(() => Array(this.gridSize).fill(this.cellType.NORMAL));
+        if (!config.cells) {
+            this.cells = Array(this.gridSize).fill(this.cellType.NORMAL).map(() => Array(this.gridSize).fill(this.cellType.NORMAL));
+        }
         this.canvas = document.querySelector(this.gridCanvasSelector);
         this.ctx = this.canvas.getContext('2d');
         this.tileHeight = this.tileSize / 2;
@@ -47,15 +48,6 @@ const gridPrototype = {
         this.canvas.style.backgroundColor = this.canvasBackgroundColor;
 
         // Center the grid on the canvas
-        this.offsetX = this.canvasWidth / 2;
-        this.offsetY = this.tileHeight;
-    },
-    setGridSize: function (size) {
-        this.gridSize = size;
-        this.canvasWidth = (this.gridSize + 1) * this.tileSize * 2;
-        this.canvasHeight = (this.gridSize + 1) * this.tileHeight * 2;
-        this.canvas.width = this.canvasWidth;
-        this.canvas.height = this.canvasHeight;
         this.offsetX = this.canvasWidth / 2;
         this.offsetY = this.tileHeight;
     },
